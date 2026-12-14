@@ -1,0 +1,92 @@
+<html>
+    <head>
+        <title>Game Profile</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f0f0;
+                margin: 0;
+                padding: 20px;
+            }
+            h1 {
+                color: #333;
+            }
+            button {
+                background-color: #4CAF50;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }   
+            div {
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                padding: 10px 22px;
+                text-align: center;
+                border-radius: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Game Profile</h1>
+        <button onclick="showprofile()">show profile</button>
+        <div>name<span id="name"></span></div>
+        <div>score<span id="score"></span></div>
+        <div>top score<span id="topscore"></span></div>
+        <div>rank<span id="rank"></span></div>
+        <div>greetings<span id="greetings"></span></div>  
+        <div>stars<span id="stars"></span></div>  
+        <div>bonus level<span id="bonus level"></span></div>
+        <div>Team score<span id="Team score"></span></div>    
+        </div>
+        <script>
+            function showprofile() {
+
+                let  firstName = "John Doe";
+                let  myscore = 75;
+                let  highscore = 100;
+                let  bonusLevel = null;
+                let  team;
+
+                let  Topscore= myscore==highscore
+                
+                let rank;
+                if(myscore >= 90) {
+                    rank = "A";
+                } else if(myscore >= 80) {
+                    rank = "B";
+                } else if(myscore >= 70) {
+                    rank = "C";
+                } else {
+                    rank = "D";
+                }
+
+                let hour = new Date().getHours();   
+                let greetings;
+                if(hour < 12) {
+                    greetings = "Good morning!";
+                } else if(hour < 18) {
+                    greetings = "Good afternoon!";
+                } else {
+                    greetings = "Good evening!";
+                }
+
+                let stars = "";
+                let count = 0;
+                while(count < 5 ) {
+                    stars += "⭐";
+                    count+1;
+                }
+                document.getElementById("name").innerHTML  = firstName;
+                document.getElementById("score").innerHTML  = myscore+ "out of " + highscore    ;
+                document.getElementById("topscore").innerHTML   = Topscore;
+                document.getElementById("rank").innerHTML  = rank;
+                document.getElementById("greetings").innerHTML  = greetings;
+                document.getElementById("stars").innerHTML  = stars;
+                document.getElementById("bonus level").innerHTML  = bonusLevel;
+                document.getElementById("Team score").innerHTML  = team; 
+            }   
+            </script>
+    </body>
+</html>
